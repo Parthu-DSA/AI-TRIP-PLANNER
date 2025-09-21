@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Karunya trip planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f9dd-200d-2642-fe0f.svg">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap');
+    body {
+      font-family: 'Quicksand', 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+  margin: 0;
+  padding: 0;
+  color: #1a2233; 
+  font-size: 1.08rem;
+      min-height: 100vh;
+      overflow-x: hidden;
+      animation: bgmove 12s ease-in-out infinite alternate;
+    }
+    @keyframes bgmove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f6f8fa;
+    margin: 0;
+    padding: 0;
+    color: #222;
+  }
+  .header {
+    background: #fdab06;
+    color: #fff;
+    padding: 32px 0 18px 0;
+    text-align: center;
+    box-shadow: 0 2px 12px #4f8cff22;
+  }
+  .header h1 {
+    margin: 0 0 8px 0;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+  }
+  .header p {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 400;
+  }
+  .container {
+    max-width: 900px;
+    margin: 32px auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px #4f8cff11;
+    padding: 32px 28px 28px 28px;
+  }
+  .section-title {
+    color: #b33e8a;
+    font-size: 1.3rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .features-list, .how-list {
+    margin: 0 0 18px 18px;
+    padding: 0;
+  }
+  .features-list li, .how-list li {
+    margin-bottom: 8px;
+    font-size: 1.08rem;
+  }
+  .trip-card {
+    background: #f0f6ff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #4f8cff11;
+    padding: 22px 18px 18px 18px;
+    margin-bottom: 24px;
+  }
+  .trip-card h3 {
+    margin-top: 0;
+    color: #8e2978;
+  }
+  .input-group {
+    margin-bottom: 18px;
+  }
+  .input-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: #28a13a;
+    font-weight: 600;
+  }
+  .input-group input, .input-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1.2px solid #b3c6e0;
+    border-radius: 6px;
+    font-size: 1rem;
+    background: #f7fbff;
+    margin-bottom: 4px;
+  }
+  .trip-btn {
+    background: #8d1d85;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 0;
+    width: 100%;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+  .trip-btn:hover {
+    background: #11821d;
+  }
+  .itinerary {
+    margin-top: 24px;
+    background: #eaf3ff;
+    border-radius: 10px;
+    padding: 18px 16px;
+    box-shadow: 0 2px 8px #4f8cff22;
+  }
+  .itinerary h4 {
+    margin-top: 0;
+    color: #22a4a4;
+  }
+  .ai-chat {
+    margin-top: 32px;
+    background: #f7faff;
+    border-radius: 10px;
+    padding: 18px 16px;
+    box-shadow: 0 2px 8px #4f8cff11;
+  }
+  .ai-chat label {
+    color: #2563c9;
+    font-weight: 600;
+  }
+  .ai-chat input {
+    width: 80%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #b3c6e0;
+    margin-right: 8px;
+    font-size: 1rem;
+  }
+  .ai-chat button {
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: none;
+    background: #4f8cff;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .ai-chat button:hover {
+    background: #2563c9;
+  }
+  .ai-response {
+    margin-top: 12px;
+    color: #333;
+    background: #eaf3ff;
+    border-radius: 8px;
+    padding: 10px 14px;
+    min-height: 32px;
+  }
+  @media (max-width: 700px) {
+    .container { padding: 12px 2vw; }
+  }
+    .india-svg {
+  display: none;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-18px); }
+    }
+    .container {
+      max-width: 950px;
+      margin: 36px auto 32px auto;
+      background: rgba(255,255,255,0.98);
+      border-radius: 22px;
+      box-shadow: 0 8px 32px #ff4e5011;
+      padding: 40px 32px 32px 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .section-title {
+      color: #ff4e50;
+      font-size: 1.3rem;
+      margin-top: 0;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+    .features-list, .how-list {
+      margin: 0 0 18px 18px;
+      padding: 0;
+    }
+    .features-list li, .how-list li {
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+    }
+    .trip-card {
+      background: #fff7e6;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px #ff4e5011;
+      padding: 22px 18px 18px 18px;
+      margin-bottom: 24px;
+      animation: fadeIn 1.2s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .trip-card h3 {
+      margin-top: 0;
+      color: #ff4e50;
+    }
+    .input-group {
+      margin-bottom: 18px;
+    }
+    .input-group label {
+      display: block;
+      margin-bottom: 6px;
+      color: #ff4e50;
+      font-weight: 700;
+    }
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1.2px solid #f9d423;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: #fffbe7;
+      margin-bottom: 4px;
+    }
+    .group-section {
+      background: #f9d42322;
+      border-radius: 10px;
+      padding: 12px 16px 10px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px #f9d42322;
+    }
+    .group-section label {
+      color: #ff4e50;
+      font-weight: 600;
+    }
+    .group-list {
+      margin: 8px 0 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .group-list span {
+      background: #ff4e50;
+      color: #fff;
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .trip-btn {
+      background: linear-gradient(90deg, #ff4e50 0%, #f9d423 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 0;
+      width: 100%;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+      box-shadow: 0 2px 8px #ff4e5044;
+    }
+    .trip-btn:hover {
+      background: linear-gradient(90deg, #f9d423 0%, #ff4e50 100%);
+    }
+    .itinerary {
+      margin-top: 24px;
+      background: #fffbe7;
+      border-radius: 10px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 8px #ff4e5022;
+      animation: fadeIn 1.2s;
+    }
+    .itinerary h4 {
+      margin-top: 0;
+      color: #ff4e50;
+    }
+    .ai-chat {
+      margin-top: 32px;
+      background: #f7faff;
+      border-radius: 10px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 8px #ff4e5011;
+      animation: fadeIn 1.2s;
+    }
+    .ai-chat label {
+      color: #ff4e50;
+      font-weight: 600;
+    }
+    .ai-chat input {
+      width: 80%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #f9d423;
+      margin-right: 8px;
+      font-size: 1rem;
+    }
+    .ai-chat button {
+      padding: 8px 18px;
+      border-radius: 6px;
+      border: none;
+      background: #ff4e50;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .ai-chat button:hover {
+      background: #f9d423;
+      color: #ff4e50;
+    }
+    .ai-response {
+      margin-top: 12px;
+      color: #333;
+      background: #fffbe7;
+      border-radius: 8px;
+      padding: 10px 14px;
+      min-height: 32px;
+      animation: fadeIn 1.2s;
+    }
+    .city-info {
+      margin-top: 24px;
+      background: #f7faff;
+      border-radius: 10px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 8px #ff4e5011;
+      animation: fadeIn 1.2s;
+    }
+    .city-info h4 {
+      margin-top: 0;
+      color: #ff4e50;
+    }
+    .map-section {
+      margin-top: 24px;
+      background: #fffbe7;
+      border-radius: 10px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 8px #ff4e5022;
+      animation: fadeIn 1.2s;
+      text-align: center;
+    }
+    .voice-btn {
+      background: #f9d423;
+      color: #ff4e50;
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 8px;
+      box-shadow: 0 2px 8px #f9d42344;
+      transition: background 0.2s;
+    }
+    .voice-btn.active {
+      background: #ff4e50;
+      color: #fff;
+    }
+    @media (max-width: 700px) {
+      .container { padding: 12px 2vw; }
+      .header h1 { font-size: 2rem; }
+      .india-svg { width: 50px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Karunya trip planner<span style="font-size:1.2rem;">🧞‍♂️</span></h1>
+    <p>Your AI-powered, real-time, adaptive trip planner for India</p>
+  </div>
+  <div class="container">
+    <h2 class="section-title">Plan Your Trip</h2>
+    <div class="trip-card">
+      <form id="tripForm">
+        <div class="input-group">
+          <label for="personality">What kind of traveler are you?</label>
+          <select id="personality" required>
+            <option value="">Select...</option>
+            <option value="beach">Chill Beach Lover</option>
+            <option value="mountain">Mountain Hiker</option>
+            <option value="city">City Explorer</option>
+            <option value="culture">Culture Seeker</option>
+            <option value="food">Foodie</option>
+            <option value="spiritual">Spiritual Seeker</option>
+            <option value="wildlife">Wildlife Explorer</option>
+            <option value="adventure">Adventure Junkie</option>
+            <option value="heritage">Heritage Buff</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="budget">Budget (INR)</label>
+          <input type="number" id="budget" min="1000" max="500000" required>
+        </div>
+        <div class="input-group">
+          <label for="days">Trip Duration (days)</label>
+          <input type="number" id="days" min="1" max="30" required>
+        </div>
+        <div class="group-section">
+          <label>Add Group Members (comma separated):</label>
+          <input type="text" id="groupMembers" placeholder="e.g. Priya, Rahul, Asha">
+          <div class="group-list" id="groupList"></div>
+        </div>
+        <button class="trip-btn" type="submit">Generate Itinerary</button>
+      </form>
+      <div class="itinerary" id="itinerary" style="display:none;"></div>
+      <div class="service-links" style="display:flex;gap:24px;justify-content:center;margin:32px 0 24px 0;">
+        <a href="https://www.zomato.com/india" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;padding:14px 28px;background:#ff4e50;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;box-shadow:0 2px 8px #ff4e5011;transition:background 0.2s;">
+          <img src="https://b.zmtcdn.com/images/logo/zomato_logo_2017.png" alt="Zomato" style="height:28px;width:auto;vertical-align:middle;border-radius:4px;"> Order Food with Zomato
+        </a>
+        <a href="https://www.rapido.bike/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;padding:14px 28px;background:#f9d423;color:#185a9d;font-weight:700;border-radius:10px;text-decoration:none;box-shadow:0 2px 8px #f9d42322;transition:background 0.2s;">
+          <img src="https://assets.rapido.bike/website/img/rapido-logo.svg" alt="Rapido" style="height:28px;width:auto;vertical-align:middle;border-radius:4px;background:#fff;padding:2px;"> Book a Ride with Rapido
+        </a>
+      </div>
+    </div>
+
+    <h2 class="section-title">Killer Features</h2>
+    <ul class="features-list">
+      <li><b>Smart Budget Optimizer</b> – AI recommends options (luxury, mid, budget) with estimated total costs for Indian cities.</li>
+      <li><b>Local Hidden Gems</b> – Suggests local experiences using LLM + web data.</li>
+      <li><b>Multi-Modal Planner</b> – Combines flights, trains, hotels, and local transport.</li>
+      <li><b>Group Travel Mode</b> – Balances preferences of multiple travelers.</li>
+      <li><b>Sustainability Score</b> – Shows eco-friendly choices.</li>
+      <li><b>Voice + AR Companion</b> – Ask the AI while walking, or use AR navigation.</li>
+    </ul>
+    <div class="feature-details" style="margin:18px 0 32px 0;padding:18px 18px 12px 18px;background:#fffbe7;border-radius:12px;box-shadow:0 2px 8px #ff4e5011;">
+      <h3 style="color:#ff4e50;margin-top:0;">Feature Details</h3>
+      <ul style="margin:0 0 0 18px;padding:0;">
+        <li><b>Smart Budget Optimizer:</b> Enter your budget and trip duration—GenieTrip instantly suggests the best city, stay tier (luxury, mid, budget), and a sample itinerary with estimated costs. Adjusts for group size and adapts if your budget changes.</li>
+        <li><b>Local Hidden Gems:</b> The AI recommends offbeat experiences, secret food spots, and unique local events in each city, using a blend of travel guides and up-to-date web data. Ask the chatbot for “hidden gems” in any city!</li>
+        <li><b>Multi-Modal Planner:</b> Your itinerary combines flights, trains, hotels, and local transport options for seamless travel. The AI suggests the best modes based on your city, budget, and group preferences.</li>
+        <li><b>Group Travel Mode:</b> Add group members—GenieTrip balances everyone’s interests and budgets, creating a plan that works for all. See group names and get a cost breakdown per person.</li>
+        <li><b>Sustainability Score:</b> Eco-friendly options are highlighted in your plan. GenieTrip suggests green hotels, public transport, and local businesses to reduce your carbon footprint.</li>
+        <li><b>Voice + AR Companion:</b> Use the voice button to ask the AI anything, even while walking. (AR navigation is a future feature—demo shows voice assistant and Google Maps integration.)</li>
+      </ul>
+    </div>
+
+
+    <h2 class="section-title">GEMINI AI BOT</h2>
+    <div class="ai-chat">
+  <label for="chatInput">Ask GEMINI AI BOT anything:</label><br>
+  <input type="text" id="chatInput" placeholder="e.g. Best restaurants in Mumbai">
+  <button onclick="aiChat()">Ask</button>
+  <button class="voice-btn" id="voiceBtn" title="Speak" style="box-shadow:0 0 0 4px #43cea288,0 2px 8px #43cea244;transform:scale(1.15);border:2px solid #185a9d;">🎤</button>
+  <div style="margin:8px 0 0 0;font-size:0.98em;color:#185a9d;"><span style="background:#e6f7fa;padding:4px 10px;border-radius:8px;">Tip: Use the <b>mic</b> for hands-free planning! (AR navigation coming soon)</span></div>
+  <div class="ai-response" id="aiResponse"></div>
+    </div>
+    <div class="city-info" id="cityInfo" style="display:none;"></div>
+    <div class="map-section">
+      <h4>Explore with Google Maps</h4>
+      <input type="text" id="mapSearch" placeholder="Search places in India..." style="width:70%;padding:8px;border-radius:6px;border:1px solid #f9d423;">
+      <button onclick="searchMap()" style="padding:8px 18px;border-radius:6px;border:none;background:#ff4e50;color:#fff;font-weight:600;cursor:pointer;">Search</button>
+      <div id="mapResult" style="margin-top:16px;"></div>
+    </div>
+    <h2 class="section-title">How It Works (Hackathon Version)</h2>
+    <ul class="how-list">
+      <li>Frontend: React/Next.js (demo here is pure HTML/JS for hackathons)</li>
+      <li>APIs: Google Maps, OpenWeather, Booking.com, Zomato, etc.</li>
+      <li>AI: GPT-4.1/5 for recommendations, RAG with travel guides</li>
+      <li>Real-Time: Event-driven triggers for weather, delays, location</li>
+      <li>Extra: WhatsApp/Telegram bot for instant plans</li>
+    </ul>
+  </div>
+  <script>
+    // Group Travel Mode
+    document.getElementById('groupMembers').addEventListener('input', function() {
+      const members = this.value.split(',').map(m => m.trim()).filter(Boolean);
+      const groupList = document.getElementById('groupList');
+      groupList.innerHTML = '';
+      members.forEach(name => {
+        const span = document.createElement('span');
+        span.textContent = name;
+        groupList.appendChild(span);
+      });
+    });
+
+    // Smart Budget Optimizer and AI Itinerary Generator (India cities only)
+    const cityData = {
+      'Mumbai': {
+        info: 'Mumbai is India’s financial capital, famous for Bollywood, street food, and the Gateway of India.',
+        budget: {luxury: 12000, mid: 6000, budget: 3000},
+        highlights: ['Marine Drive', 'Colaba Causeway', 'Juhu Beach', 'Elephanta Caves'],
+        food: ['Leopold Cafe', 'Bademiya', 'Britannia & Co.'],
+        hotels: ['Taj Mahal Palace', 'Trident Nariman Point', 'ITC Grand Central']
+      },
+      'Delhi': {
+        info: 'Delhi blends ancient history with modern life. Explore forts, markets, and street food.',
+        budget: {luxury: 10000, mid: 5000, budget: 2500},
+        highlights: ['Red Fort', 'Qutub Minar', 'India Gate', 'Chandni Chowk'],
+        food: ['Karim’s', 'Paranthe Wali Gali', 'Indian Accent'],
+        hotels: ['The Imperial', 'Taj Palace', 'The Leela Palace']
+      },
+      'Bangalore': {
+        info: 'Bangalore is India’s tech hub, known for gardens, nightlife, and pleasant weather.',
+        budget: {luxury: 9000, mid: 4500, budget: 2000},
+        highlights: ['Lalbagh', 'Cubbon Park', 'MG Road', 'Bangalore Palace'],
+        food: ['MTR', 'Toit', 'Vidyarthi Bhavan'],
+        hotels: ['The Oberoi', 'Taj West End', 'ITC Gardenia']
+      },
+      'Hyderabad': {
+        info: 'Hyderabad is famous for biryani, pearls, and its blend of old and new.',
+        budget: {luxury: 8000, mid: 4000, budget: 1800},
+        highlights: ['Charminar', 'Golconda Fort', 'Hussain Sagar', 'Ramoji Film City'],
+        food: ['Paradise', 'Bawarchi', 'Shah Ghouse'],
+        hotels: ['Taj Falaknuma', 'ITC Kohenur', 'Park Hyatt']
+      },
+      'Chennai': {
+        info: 'Chennai is a coastal city with rich culture, temples, and beaches.',
+        budget: {luxury: 7000, mid: 3500, budget: 1500},
+        highlights: ['Marina Beach', 'Kapaleeshwarar Temple', 'Fort St. George'],
+        food: ['Murugan Idli', 'Annalakshmi', 'Dakshin'],
+        hotels: ['ITC Grand Chola', 'Taj Coromandel', 'The Leela Palace']
+      },
+      'Kolkata': {
+        info: 'Kolkata is the cultural capital, known for art, literature, and sweets.',
+        budget: {luxury: 6500, mid: 3200, budget: 1200},
+        highlights: ['Victoria Memorial', 'Howrah Bridge', 'Park Street'],
+        food: ['6 Ballygunge Place', 'Peter Cat', 'Bhojohori Manna'],
+        hotels: ['The Oberoi Grand', 'ITC Sonar', 'Taj Bengal']
+      }
+    };
+
+    document.getElementById('tripForm').onsubmit = function(e) {
+      e.preventDefault();
+      const personality = document.getElementById('personality').value;
+      const budget = parseInt(document.getElementById('budget').value);
+      const days = parseInt(document.getElementById('days').value);
+      const group = document.getElementById('groupMembers').value.split(',').map(m => m.trim()).filter(Boolean);
+      let plan = '';
+      // Pick a city based on personality (demo logic)
+      let city = 'Mumbai';
+      if (personality === 'mountain' || personality === 'adventure') city = 'Bangalore';
+      if (personality === 'culture' || personality === 'heritage') city = 'Kolkata';
+      if (personality === 'food') city = 'Hyderabad';
+      if (personality === 'spiritual') city = 'Chennai';
+      if (personality === 'wildlife') city = 'Delhi';
+      if (personality === 'city') city = 'Mumbai';
+      if (personality === 'beach') city = 'Chennai';
+      // Budget optimizer
+      let tier = 'budget';
+      if (budget > cityData[city].budget.luxury * days) tier = 'luxury';
+      else if (budget > cityData[city].budget.mid * days) tier = 'mid';
+      let totalCost = cityData[city].budget[tier] * days * (group.length || 1);
+      let perPerson = totalCost / (group.length || 1);
+  // Sustainability Score (simple demo: public transport and group size improve score)
+  let sustainability = 50;
+  if (group.length > 2) sustainability += 10;
+  if (tier === 'budget') sustainability += 10;
+  if (['Delhi','Mumbai','Bangalore','Chennai','Kolkata','Hyderabad'].includes(city)) sustainability += 10;
+  if (sustainability > 100) sustainability = 100;
+      // Hidden gem tips for each city
+      const hiddenGems = {
+        'Mumbai': 'Try a sunset ferry to Elephanta Island for a secret view!',
+        'Delhi': 'Explore the street art at Lodhi Art District.',
+        'Bangalore': 'Visit the quirky cafes in Indiranagar.',
+        'Hyderabad': 'Discover the old city’s hidden Irani cafes.',
+        'Chennai': 'Find the secret beaches near ECR.',
+        'Kolkata': 'Wander the bookshops of College Street.'
+      };
+      plan += `<h4>Your GenieTrip Itinerary for <span style='color:#185a9d;'>${city}</span></h4>`;
+      plan += `<b>Type:</b> ${personality.charAt(0).toUpperCase() + personality.slice(1)}<br>`;
+      plan += `<b>Budget:</b> ₹${budget}<br>`;
+      plan += `<b>Duration:</b> ${days} days<br>`;
+      if (group.length) plan += `<b>Group:</b> ${group.join(', ')}<br>`;
+      // Group avatars
+      let groupAvatars = '';
+      if (group.length) {
+        groupAvatars = '<div style="margin:8px 0;">' + group.map((name,i) => `<span style='display:inline-block;width:32px;height:32px;background:#43cea2;color:#fff;border-radius:50%;text-align:center;line-height:32px;font-weight:700;margin-right:4px;font-size:1rem;'>${name.charAt(0).toUpperCase()}</span>`).join('') + '</div>';
+      }
+  if (group.length) plan += groupAvatars;
+      plan += `<b>Stay:</b> ${tier.charAt(0).toUpperCase() + tier.slice(1)}<br>`;
+  plan += `<div style='margin:10px 0;'><b>Sustainability Score:</b> <span style='color:#43cea2;font-weight:700;'>${sustainability}/100</span> <span style='font-size:1.2em;'>🌱</span></div>`;
+  plan += `<div style='background:#43cea222;border-radius:8px;height:12px;width:120px;overflow:hidden;margin-bottom:10px;'><div style='background:#43cea2;height:100%;width:${sustainability}%;'></div></div>`;
+      plan += `<div style='margin:10px 0 10px 0;'><b>Cost Breakdown:</b> <span style='color:#43cea2;font-weight:700;'>₹${cityData[city].budget[tier].toLocaleString()}/day/person</span></div>`;
+      plan += `<div style='background:#43cea222;border-radius:8px;height:12px;width:120px;overflow:hidden;margin-bottom:10px;'><div style='background:#43cea2;height:100%;width:${Math.min(100, (budget/totalCost)*100)}%;'></div></div>`;
+      plan += `<b>Sample Plan:</b><ul>`;
+      // Multi-modal transport icons
+      const modeIcons = ['✈️','🚆','🚌','🚶'];
+      cityData[city].highlights.forEach((h, i) => {
+        plan += `<li>${modeIcons[i%modeIcons.length]} Day ${i+1}: ${h}</li>`;
+      });
+      plan += `<li>All plans adapt live: If it rains, GenieTrip will suggest indoor activities!</li>`;
+      plan += `</ul>`;
+      plan += `<b>Estimated Total Cost:</b> ₹${totalCost.toLocaleString()} <span style='color:#43cea2;'>(₹${Math.round(perPerson).toLocaleString()} per person)</span>`;
+  plan += `<div style='margin:10px 0 0 0;'><b>Hidden Gem:</b> <span style='color:#185a9d;'>${hiddenGems[city]}</span></div>`;
+      document.getElementById('itinerary').innerHTML = plan;
+      document.getElementById('itinerary').style.display = 'block';
+      // Show city info
+      showCityInfo(city);
+    };
+
+    function showCityInfo(city) {
+      const info = cityData[city];
+      let html = `<h4>About ${city}</h4>`;
+      html += `<p>${info.info}</p>`;
+      html += `<b>Top Food:</b> ${info.food.join(', ')}<br>`;
+      html += `<b>Best Hotels:</b> ${info.hotels.join(', ')}<br>`;
+      document.getElementById('cityInfo').innerHTML = html;
+      document.getElementById('cityInfo').style.display = 'block';
+    }
+
+    // --- AI Chatbot (Advanced GenieTrip India) ---
+    let lastCity = null;
+    let lastTopic = null;
+    let chatHistory = [];
+    function aiChat() {
+      const inputElem = document.getElementById('chatInput');
+      const input = inputElem.value.trim().toLowerCase();
+      let response = '';
+      let thinking = document.getElementById('aiResponse');
+      thinking.innerHTML = '<span style="color:#ff4e50;font-weight:600;">GenieTrip is thinking... <span class="spinner" style="display:inline-block;width:18px;height:18px;border:3px solid #ff4e50;border-top:3px solid #fffbe7;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;"></span></span>';
+      setTimeout(() => {
+        // City context
+        const cities = Object.keys(cityData);
+        let city = cities.find(c => input.includes(c.toLowerCase()));
+        if (!city && lastCity) city = lastCity;
+        // Weather
+        if (input.includes('weather') || input.includes('temperature')) {
+          if (city) {
+            response = `The weather in ${city} is usually warm and humid in summer, pleasant in winter. Best time to visit: Nov–Feb.`;
+            lastTopic = 'weather';
+          } else {
+            response = 'Please specify a city to get weather info.';
+          }
+        }
+        // Best time to visit
+        else if (input.includes('best time')) {
+          if (city) {
+            response = `The best time to visit ${city} is from November to February for pleasant weather and festivals.`;
+            lastTopic = 'besttime';
+          } else {
+            response = 'Please mention a city for best time to visit.';
+          }
+        }
+        // Local events
+        else if (input.includes('event') || input.includes('festival')) {
+          if (city === 'Mumbai') response = 'Ganesh Chaturthi, Kala Ghoda Arts Festival, Mumbai Film Festival.';
+          else if (city === 'Delhi') response = 'Republic Day Parade, Qutub Festival, Diwali.';
+          else if (city === 'Bangalore') response = 'Karaga Festival, Bangalore Habba, Flower Show.';
+          else if (city === 'Hyderabad') response = 'Deccan Festival, Bonalu, Ramzan.';
+          else if (city === 'Chennai') response = 'Pongal, Chennai Music Season, Natyanjali Dance Festival.';
+          else if (city === 'Kolkata') response = 'Durga Puja, Kolkata Book Fair, Christmas at Park Street.';
+          else response = 'Please mention a city for local events.';
+          lastTopic = 'event';
+        }
+        // Trending places
+        else if (input.includes('trending') || input.includes('hot') || input.includes('must see')) {
+          if (city && cityData[city]) {
+            response = `Trending in ${city}: ${cityData[city].highlights.slice(0,2).join(', ')} and more!`;
+            lastTopic = 'trending';
+          } else {
+            response = 'Try asking about trending places in a specific city.';
+          }
+        }
+        // Safety tips
+        else if (input.includes('safe') || input.includes('safety')) {
+          response = 'General safety: Avoid isolated areas at night, use trusted transport, keep valuables secure, and follow local advisories.';
+          lastTopic = 'safety';
+        }
+        // Eco-friendly
+        else if (input.includes('eco') || input.includes('green') || input.includes('sustain')) {
+          response = 'Choose public transport, stay at eco-hotels, avoid plastic, and support local businesses for a greener trip! 🌱';
+          lastTopic = 'eco';
+        }
+        // Public transport
+        else if (input.includes('metro') || input.includes('bus') || input.includes('train') || input.includes('public transport')) {
+          if (city === 'Delhi') response = 'Delhi Metro is fast and affordable. Buses and auto-rickshaws are also available.';
+          else if (city === 'Mumbai') response = 'Mumbai local trains and metro are best for city travel. Use cabs for late night.';
+          else if (city === 'Bangalore') response = 'Namma Metro, BMTC buses, and cabs are convenient.';
+          else if (city === 'Hyderabad') response = 'Hyderabad Metro, MMTS trains, and buses cover most areas.';
+          else if (city === 'Chennai') response = 'Chennai Metro, suburban trains, and buses are good options.';
+          else if (city === 'Kolkata') response = 'Kolkata Metro, trams, and buses are popular.';
+          else response = 'Please mention a city for public transport info.';
+          lastTopic = 'transport';
+        }
+        // Personalized itinerary
+        else if (input.includes('plan') || input.includes('itinerary') || input.includes('suggest')) {
+          if (city && cityData[city]) {
+            response = `Here’s a quick plan for ${city}:\n`;
+            cityData[city].highlights.forEach((h, i) => {
+              response += `Day ${i+1}: ${h}. `;
+            });
+            response += `\nTop food: ${cityData[city].food[0]}.\nBest hotel: ${cityData[city].hotels[0]}.`;
+            lastTopic = 'plan';
+          } else {
+            response = 'Please mention a city for a personalized plan.';
+          }
+        }
+        // Reviews
+        else if (input.includes('review') || input.includes('rating')) {
+          if (city && cityData[city]) {
+            response = `Top-rated in ${city}:\nHotel: ${cityData[city].hotels[0]} (4.8★)\nRestaurant: ${cityData[city].food[0]} (4.7★)`;
+            lastTopic = 'review';
+          } else {
+            response = 'Please mention a city for reviews.';
+          }
+        }
+        // Follow-up/contextual
+        else if (input.includes('more') && lastCity && lastTopic) {
+          if (lastTopic === 'food') response = `More food in ${lastCity}: ${cityData[lastCity].food.slice(1).join(', ')}`;
+          else if (lastTopic === 'hotel') response = `Other hotels in ${lastCity}: ${cityData[lastCity].hotels.slice(1).join(', ')}`;
+          else if (lastTopic === 'plan') response = `Try local experiences: food walks, art tours, or a day trip nearby!`;
+          else response = 'Can you clarify what you want more of?';
+        }
+        // Default: fallback to previous logic
+        else {
+          // Suggest places, hotels, restaurants in big cities
+          if (!input) {
+            response = 'Please enter your question!';
+          } else if (input.includes('restaurant') || input.includes('food')) {
+            response = 'Top restaurants: Bademiya (Mumbai), Karim’s (Delhi), MTR (Bangalore), Paradise (Hyderabad), Murugan Idli (Chennai), 6 Ballygunge Place (Kolkata).';
+            lastTopic = 'food';
+          } else if (input.includes('hotel')) {
+            response = 'Best hotels: Taj Mahal Palace (Mumbai), The Imperial (Delhi), The Oberoi (Bangalore), Taj Falaknuma (Hyderabad), ITC Grand Chola (Chennai), The Oberoi Grand (Kolkata).';
+            lastTopic = 'hotel';
+          } else if (input.includes('place') || input.includes('visit') || input.includes('see')) {
+            response = 'Must-visit: Marine Drive (Mumbai), Red Fort (Delhi), Lalbagh (Bangalore), Charminar (Hyderabad), Marina Beach (Chennai), Victoria Memorial (Kolkata).';
+            lastTopic = 'place';
+          } else if (input.includes('budget')) {
+            response = 'Luxury: ₹10,000+/day, Mid: ₹5,000/day, Budget: ₹2,000/day (approx, varies by city).';
+            lastTopic = 'budget';
+          } else if (input.includes('hidden gem')) {
+            response = 'Try a local food stall, a secret viewpoint, or a cultural event off the tourist path!';
+            lastTopic = 'gem';
+          } else if (input.includes('about') || input.includes('info')) {
+            // Try to extract city name
+            const found = cities.find(c => input.includes(c.toLowerCase()));
+            if (found) {
+              response = cityData[found].info;
+              lastCity = found;
+              lastTopic = 'info';
+            } else {
+              response = 'Ask about Mumbai, Delhi, Bangalore, Hyderabad, Chennai, or Kolkata.';
+            }
+          } else {
+            response = 'GenieTrip is learning! Try asking about food, hotels, places, city info, weather, or safety.';
+          }
+        }
+        // Save context
+        if (city) lastCity = city;
+        chatHistory.push({q: input, a: response});
+        thinking.innerHTML = response.replace(/\n/g, '<br>');
+      }, 700);
+    }
+    // Spinner animation
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes spin { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }`;
+    document.head.appendChild(style);
+
+    // Google Maps Search (India only)
+    function searchMap() {
+      const query = document.getElementById('mapSearch').value.trim();
+      if (!query) return;
+      const url = `https://www.google.com/maps/search/${encodeURIComponent(query + ' India')}`;
+      document.getElementById('mapResult').innerHTML = `<a href="${url}" target="_blank" style="color:#ff4e50;font-weight:600;">Open in Google Maps</a>`;
+    }
+  </script>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GenieTrip India – AI Trip Planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f9dd-200d-2642-fe0f.svg">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap');
+    body {
+      font-family: 'Quicksand', 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #f9d423 0%, #ff4e50 100%);
+      /* Changed background color to yellow-orange gradient */
+      margin: 0;
+      padding: 0;
+      color: #1a2233; 
+      font-size: 1.08rem;
+      min-height: 100vh;
+      overflow-x: hidden;
+      animation: bgmove 12s ease-in-out infinite alternate;
+    }
+    @keyframes bgmove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    /* ...rest of your CSS remains unchanged... */
+    /* (Keep all your existing CSS here) */
+  </style>
+  <!-- ...existing HTML content remains unchanged... -->
+
+  <script src="https://unpkg.com/@google/generative-ai/dist/bundle.umd.js"></script>
+  <script>
+    // Group Travel Mode
+    document.getElementById('groupMembers').addEventListener('input', function() {
+      const members = this.value.split(',').map(m => m.trim()).filter(Boolean);
+      const groupList = document.getElementById('groupList');
+      groupList.innerHTML = '';
+      members.forEach(name => {
+        const span = document.createElement('span');
+        span.textContent = name;
+        groupList.appendChild(span);
+      });
+    });
+
+    // ...cityData and other JS unchanged...
+
+    // --- Gemini API Integration for AI Chatbot ---
+    // Replace with your Gemini API key
+    const GEMINI_API_KEY = "AIzaSyD-1ubstfBIjoe8KnlOdv4EWH74wO9nVfA";
+
+    async function aiChat() {
+      const inputElem = document.getElementById('chatInput');
+      const input = inputElem.value.trim();
+      let thinking = document.getElementById('aiResponse');
+      thinking.innerHTML = '<span style="color:#ff4e50;font-weight:600;">GenieTrip is thinking... <span class="spinner" style="display:inline-block;width:18px;height:18px;border:3px solid #ff4e50;border-top:3px solid #fffbe7;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;"></span></span>';
+
+      if (!input) {
+        thinking.innerHTML = "Please enter your question!";
+        return;
+      }
+
+      try {
+        // Use Gemini API for response
+        const genAI = window.GenerativeAI;
+        const model = new genAI.GenerativeModel({
+          model: "gemini-pro",
+          apiKey: GEMINI_API_KEY
+        });
+        const result = await model.generateContent(input);
+        const text = result.response.text();
+        thinking.innerHTML = text.replace(/\n/g, "<br>");
+      } catch (e) {
+        thinking.innerHTML = "[Gemini API Error]: " + e.message;
+      }
+    }
+
+    // Spinner animation
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes spin { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }`;
+    document.head.appendChild(style);
+
+    // Google Maps Search (India only)
+    function searchMap() {
+      const query = document.getElementById('mapSearch').value.trim();
+      if (!query) return;
+      const url = `https://www.google.com/maps/search/${encodeURIComponent(query + ' India')}`;
+      document.getElementById('mapResult').innerHTML = `<a href="${url}" target="_blank" style="color:#ff4e50;font-weight:600;">Open in Google Maps</a>`;
+    }
+</body>
+</html>
